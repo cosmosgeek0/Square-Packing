@@ -1,0 +1,705 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A certified refinement of a 43-square rectangular packing},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdfsubject={Exact certificate, restricted composition theorem, and private source audit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\pagestyle{plain}
+\setlength{\headheight}{14pt}
+\title{A certified refinement of a 43-square rectangular packing\\[4pt]
+\large Exact corner-grid composition counts and a provenance audit}
+\author{\texttt{admin@cosmosgeek.org} \and \texttt{b321014@iiit-bh.ac.in}}
+\date{2 December 2026}
+\renewcommand{\ttdefault}{\rmdefault}
+\begin{document}
+\maketitle
+\begin{abstract}
+We recover an explicit configuration of 43 rigid unit squares from a preserved packing project and certify containment in a rectangle of dimensions $4.997431\times9.997431$. The decimal centres and radian angles specify exact real squares. Rational interval evaluation of Taylor polynomials certifies all 903 pair separations and all wall constraints, without a geometric tolerance. This gives a common squeeze of $0.002569$ from a $5\times10$ rectangle. The configuration is a refinement of the motif of Arslanov, Mustafin and Shangitbayev, not a new underlying motif or a claimed contemporary record. We also prove an exact deletion formula for two opposing corner grids and verify nine archived finite-graph certificates, with explicitly restricted scope. A fresh audit of five complete coordinate snapshots separates genuine improvements over earlier private snapshots from the stronger public-derived comparison entry. The paper supplies the complete 43-square witness, a proof of the certificate procedure, and a small standard-library verifier. No improvement over the final competition comparison, optimality theorem, official score, or prize award is claimed.
+\end{abstract}
+
+\section{Result, scope, and closest antecedents}
+The useful surviving result is a reproducible \emph{rectangular donor}, not a solution of the full packing optimization problem. Arslanov, Mustafin and Shangitbayev (AMS) already give a squeezable 43-square configuration in a $5\times10$ rectangle; their Figure~4 and Table~2 state the common-squeeze bound $0.0009652493$ \cite{ams}. Our explicit certificate gives $0.002569$ for a refinement of that motif. The comparison is with that stated 2021 guarantee only. A complete survey of subsequent unpublished rectangular donors is unavailable, and no best-known-record claim is made.
+
+\begin{theorem}[Certified rectangular witness]\label{thm:main}
+The 43 triples $(x_i,y_i,\theta_i)$ in Appendix~\ref{app:coordinates}, interpreted as exact decimal rationals with angles in radians, define rigid unit squares with pairwise disjoint interiors contained in
+\[
+ [-4.997431/2,\,4.997431/2]\ \times\ [-9.997431/2,\,9.997431/2].
+\]
+Indeed, every pair has a separating-axis gap greater than $2\cdot10^{-8}$, and every square has clearance greater than $7\cdot10^{-8}$ from each wall. These are lower bounds proved by exact rational interval computation, not accepted overlap tolerances.
+\end{theorem}
+
+The source is the literal record \code{COMP_DONORS[id="revised:ams43"]} in the preserved \code{pack.py}. Its corresponding continuation record is \code{scratch4_donors.json}, donor \code{ams43}, with recipe \code{lp_refined}, base \code{ams_soft43_own}, and fixed angles. The earlier project record describes independent reconstruction of the AMS mathematical construction, rigid refinement, and then fixed-angle linear programming. No public coordinate rows were used for this particular donor according to the accessible source records. This is an ancestry statement supported by those records, not an audit of an unavailable external development history.
+
+The generator and continuation records are not identical numeric literals: 18 centre-coordinate fields in 17 rows differ by at most $3\cdot10^{-16}$ after 17-digit formatting; their angles agree. The certificate uses the actual generator record throughout, not an interchangeable rounded surrogate. The provenance file records those differences.
+
+The archived linear-programming attempt reports \code{iteration_limit}; we do not relabel it optimal. Feasibility follows from the coordinates, not the optimizer status. We selected the later saved donor rather than the weaker earlier \code{AMS_SOFT43_OWN} configuration. After historical 17-significant-digit formatting, we subtracted the exact decimal vector $(2.498712025,4.998715425)$ from every centre. Translation does not change shape, angles, pair separation, or spans. No new optimization was used to obtain Theorem~\ref{thm:main}.
+
+The broader antecedents matter. Friedman's survey records diagonal strips, rotated central blocks and extension by aligned borders \cite{friedman}. Opposite-corner rectangular composition, donor extraction, and reoptimization are described in Ostashev's public work \cite{ostashev}; cropped-donor fault composition is also described by Cabo \cite{cabo}. Casson's manuscript applies sequential linear programming to square packings \cite{casson}. None of those general techniques is claimed here as a new invention. The contributions retained are this explicit certified witness, the elementary restricted counting theorem in Section~\ref{sec:corner}, and the carefully delimited reproduction evidence.
+
+\section{Geometry and the objective being compared}\label{sec:geometry}
+For a triple $p_i=(x_i,y_i,\theta_i)$ put
+\[
+ u_i=(\cos\theta_i,\sin\theta_i),\quad
+ v_i=(-\sin\theta_i,\cos\theta_i),\quad
+ Q_i=(x_i,y_i)+[-\tfrac12,\tfrac12]u_i+[-\tfrac12,\tfrac12]v_i.
+\]
+Every $Q_i$ is exactly a unit square: the mathematical sine and cosine, not rounded matrix entries, define its rotation. Touching boundaries are permitted; intersecting interiors are not.
+
+Let $X_-,X_+,Y_-,Y_+$ be the coordinate extrema of all square vertices. The enclosing \emph{axis-aligned square} side inferred from a submitted configuration is
+\[
+ L=\max\{X_+-X_-,\,Y_+-Y_-\}.
+\]
+The project's 1--1000 comparison uses
+\begin{equation}\label{eq:score}
+ S=\sum_{n=1}^{1000}\left(\frac{L_n}{\sqrt n}-1\right).
+\end{equation}
+The local checker uses $\max(0,L_n/\sqrt n-1)$; for a genuinely feasible packing the area bound $L_n^2\ge n$ makes these definitions agree. A positive per-size scored advantage means $(L_{\rm reference}-L_{\rm trial})/\sqrt n>0$. A smaller rectangle width alone does not establish such an advantage.
+
+In particular, Theorem~\ref{thm:main} is \emph{not} a competitive $n=43$ square packing: its square span is about $9.99743$, whereas the final comparison has $L_{43}=7$. The purpose of the rectangle is reuse as a donor. Nor does its improved rectangular squeeze automatically improve a composed square bound. The preserved November~14 entry has $L_{241}=15.997431154473295$, while AMS already report $s(241)<15.99595004$ using a more careful coupling \cite{ams}; the later merged reference is smaller still, approximately $15.987117095150254$. These are different optimization objects and cannot be conflated.
+
+\section{A complete certificate for the 43-square witness}\label{sec:certificate}
+\subsection{Separating axes and containment}
+\begin{lemma}[Exact test for a pair]\label{lem:sat}
+Let $d=(x_i-x_j,y_i-y_j)$ denote the centre difference and let $\Delta=\theta_i-\theta_j$. Define
+\[
+ h_{ij}=\tfrac12\bigl(1+|\cos\Delta|+|\sin\Delta|\bigr),\qquad
+ g_{ij}=\max_{a\in\{u_i,v_i,u_j,v_j\}}|d\cdot a|-h_{ij}.
+\]
+The interiors of $Q_i$ and $Q_j$ are disjoint if and only if $g_{ij}\ge0$.
+For an origin-centred $W\times H$ rectangle, containment of $Q_i$ is equivalent to
+\[
+ |x_i|+r_i\le W/2,\quad |y_i|+r_i\le H/2,
+ \qquad r_i=\tfrac12(|\cos\theta_i|+|\sin\theta_i|).
+\]
+\end{lemma}
+\begin{proof}
+On a unit direction $a$, the projection half-width of $Q_i$ is
+$\tfrac12(|u_i\cdot a|+|v_i\cdot a|)$. If $a$ is a side normal of either square, the sum of the two half-widths is $h_{ij}$. Two convex polygons with disjoint interiors admit separation by a line normal to an edge of their Minkowski difference; for two squares these normals are precisely the four directions listed above. Equivalently, the Minkowski difference is the sum of their four generating segments, whose supporting edge normals belong to this list. Thus one of these projected intervals is interior-disjoint exactly when $g_{ij}\ge0$. The coordinate half-widths of either square are both $r_i$, which proves the containment statement.
+\end{proof}
+
+\subsection{Rational intervals for exact radian inputs}
+All finite decimals in Appendix~\ref{app:coordinates} are rational. For a rational angle $t$ with $|t|\le2$, define
+\begin{align*}
+ C(t)&=\sum_{k=0}^{40}\frac{(-1)^kt^{2k}}{(2k)!},&
+ e_c(t)&=\frac{|t|^{82}}{82!},\\
+ T(t)&=\sum_{k=0}^{40}\frac{(-1)^kt^{2k+1}}{(2k+1)!},&
+ e_s(t)&=\frac{|t|^{83}}{83!}.
+\end{align*}
+Taylor's theorem, using the degree-81 cosine polynomial and degree-82 sine polynomial (the extra coefficients vanish), gives
+\[
+ \cos t\in[C(t)-e_c(t),C(t)+e_c(t)],\quad
+ \sin t\in[T(t)-e_s(t),T(t)+e_s(t)].
+\]
+The derivative remainders are bounded because every derivative of sine or cosine has absolute value at most one. The bound does not require a floating approximation to $\pi$ or range reduction.
+
+Set $D=10^{60}$. Replace each lower endpoint $a$ by $\lfloor Da\rfloor/D$ and each upper endpoint $b$ by $\lceil Db\rceil/D$. All subsequent computations are rational. For intervals $A=[a,b]$ and $B=[c,d]$, use
+\[
+ A+B=[a+c,b+d],\quad -A=[-b,-a],\quad
+ AB=[\min(ac,ad,bc,bd),\max(ac,ad,bc,bd)].
+\]
+Absolute value preserves a nonnegative interval, reverses and negates a nonpositive one, and maps a zero-crossing interval to $[0,\max(-a,b)]$. These operations enclose the corresponding real operations, even when operands are dependent.
+
+Writing $c_i=\cos\theta_i$ and $s_i=\sin\theta_i$, the radius in Lemma~\ref{lem:sat} is evaluated by
+\[
+ h_{ij}=\tfrac12\left(1+|c_ic_j+s_is_j|+|s_ic_j-c_is_j|\right).
+\]
+For each pair, the maximum of the \emph{lower} endpoints of its four gap intervals is a lower bound for $g_{ij}$. Every one of the 903 unordered pairs is tested: there is no neighbour cutoff or omitted-pair heuristic in this certificate.
+
+\subsection{Finite verification and proof of Theorem~\ref{thm:main}}
+The following is a full specification of the finite computation. The companion program \code{verify_rectangle43.py} implements these operations with Python's integer-backed \code{Fraction}; it uses no optimization package, binary trigonometry, or external data.
+\begin{verbatim}
+read exactly 43 rows; require n=43, distinct ids, square_id=0..42
+parse all x, y, angle strings as exact rational numbers
+for i=0..42:
+    enclose c[i]=cos(angle[i]), s[i]=sin(angle[i]) as above
+    R[i] = (abs(c[i]) + abs(s[i])) / 2
+    certify W/2-abs(x[i])-upper(R[i]) > 7/10^8
+    certify H/2-abs(y[i])-upper(R[i]) > 7/10^8
+for i=0..42, j=0..i-1:
+    dx=x[i]-x[j]; dy=y[i]-y[j]
+    H_ij=(1+abs(c[i]*c[j]+s[i]*s[j])
+            +abs(s[i]*c[j]-c[i]*s[j]))/2
+    enclose the four projections:
+      abs(dx*c[i]+dy*s[i]), abs(-dx*s[i]+dy*c[i]),
+      abs(dx*c[j]+dy*s[j]), abs(-dx*s[j]+dy*c[j])
+    certify max(lower(projection-H_ij)) > 2/10^8
+\end{verbatim}
+The exact computation returns the outward-rounded bounds in Table~\ref{tab:cert}. The stated inequalities can also be checked directly against these rational bounds. The executable checks positivity and reports the stronger bounds; its receipt includes the input digest.
+
+\begin{table}[htbp]\centering\small
+\caption{Rational certificate for the exact decimal witness. Displayed lower endpoints are rounded down and upper endpoints up.}\label{tab:cert}
+\begin{tabular}{@{}ll@{}}\hline
+Quantity & Certified value or enclosing interval\\\hline
+Number of squares / tested pairs & $43\,/\,903$\\
+Width & $[4.997424047824746462481985,$\\
+ & $\phantom{[}4.997424047824746462481986]$\\
+Height & $[9.997430854514675878254495,$\\
+ & $\phantom{[}9.997430854514675878254496]$\\
+Minimum chosen pair-axis gap & $\ge0.000000020000000251520874$\\
+Minimum wall slack & $\ge0.000000070485324073019460$\\
+Failed or unresolved pair tests & $0$\\\hline
+\end{tabular}
+\end{table}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The table contains 43 distinct indexed triples. Every angle satisfies $|t|\le2$, so the Taylor enclosures apply. Induction over each interval operation proves that each computed interval contains the exact corresponding sine, cosine, support, and projection value. The finite calculation above, applied to the complete table, proves a positive separating-axis gap for every pair and positive slack at every wall, with the lower bounds in Table~\ref{tab:cert}. Lemma~\ref{lem:sat} therefore gives disjoint interiors and the claimed containment. Since $5-4.997431=10-9.997431=2569/10^6$, the certified common squeeze is $0.002569$.
+\end{proof}
+
+This is a computer-assisted proof by exact rational inequalities; it is not a formally verified proof assistant development. Its trusted computation is rational parsing, integer arithmetic, the explicit interval operations, and exhaustive iteration. Negative controls duplicate a square (rejected for overlap) and reduce the height to $9.9974308$ (rejected for wall violation). A separate reimplementation of vertex-projection geometry in the preserved Decimal checker also accepts these written coordinates. Its reported minimum gap differs because it sometimes uses an axis-aligned bounding-box separator instead of the largest local-axis separator; neither number is asserted to be a minimum Euclidean distance.
+
+\begin{figure}[htbp]\centering
+\setlength{\unitlength}{.72cm}
+\begin{picture}(5,10)(-2.5,-5)
+\linethickness{.2pt}
+\qbezier(-2.4987155,-4.9987155)(0.0000000,-4.9987155)(2.4987155,-4.9987155)
+\qbezier(2.4987155,-4.9987155)(2.4987155,0.0000000)(2.4987155,4.9987155)
+\qbezier(2.4987155,4.9987155)(0.0000000,4.9987155)(-2.4987155,4.9987155)
+\qbezier(-2.4987155,4.9987155)(-2.4987155,0.0000000)(-2.4987155,-4.9987155)
+\qbezier(-1.5080403,-0.1286878)(-1.4399045,0.3666479)(-1.3717687,0.8619837)
+\qbezier(-1.3717687,0.8619837)(-1.8671044,0.9301195)(-2.3624402,0.9982553)
+\qbezier(-2.3624402,0.9982553)(-2.4305760,0.5029196)(-2.4987118,0.0075838)
+\qbezier(-2.4987118,0.0075838)(-2.0033761,-0.0605520)(-1.5080403,-0.1286878)
+\put(-1.9352403,0.4347838){\makebox(0,0){\tiny 0}}
+\qbezier(-0.6109086,0.5324173)(-0.4121754,0.9912257)(-0.2134423,1.4500341)
+\qbezier(-0.2134423,1.4500341)(-0.6722507,1.6487672)(-1.1310591,1.8475003)
+\qbezier(-1.1310591,1.8475003)(-1.3297922,1.3886919)(-1.5285254,0.9298835)
+\qbezier(-1.5285254,0.9298835)(-1.0697170,0.7311504)(-0.6109086,0.5324173)
+\put(-0.8709838,1.1899588){\makebox(0,0){\tiny 1}}
+\qbezier(-0.5773024,1.6754116)(-0.3830060,2.1361163)(-0.1887096,2.5968211)
+\qbezier(-0.1887096,2.5968211)(-0.6494144,2.7911176)(-1.1101192,2.9854140)
+\qbezier(-1.1101192,2.9854140)(-1.3044156,2.5247092)(-1.4987120,2.0640044)
+\qbezier(-1.4987120,2.0640044)(-1.0380072,1.8697080)(-0.5773024,1.6754116)
+\put(-0.8437108,2.3304128){\makebox(0,0){\tiny 2}}
+\qbezier(0.3199404,1.2295158)(0.5142368,1.6902206)(0.7085332,2.1509254)
+\qbezier(0.7085332,2.1509254)(0.2478285,2.3452218)(-0.2128763,2.5395182)
+\qbezier(-0.2128763,2.5395182)(-0.4071728,2.0788134)(-0.6014692,1.6181087)
+\qbezier(-0.6014692,1.6181087)(-0.1407644,1.4238122)(0.3199404,1.2295158)
+\put(0.0535320,1.8845170){\makebox(0,0){\tiny 3}}
+\qbezier(0.3103879,2.3659457)(0.5203088,2.8197443)(0.7302297,3.2735430)
+\qbezier(0.7302297,3.2735430)(0.2764310,3.4834639)(-0.1773676,3.6933848)
+\qbezier(-0.1773676,3.6933848)(-0.3872885,3.2395861)(-0.5972094,2.7857874)
+\qbezier(-0.5972094,2.7857874)(-0.1434108,2.5758666)(0.3103879,2.3659457)
+\put(0.0665101,3.0296652){\makebox(0,0){\tiny 4}}
+\qbezier(1.2062342,1.9206971)(1.4161550,2.3744958)(1.6260759,2.8282944)
+\qbezier(1.6260759,2.8282944)(1.1722773,3.0382153)(0.7184786,3.2481362)
+\qbezier(0.7184786,3.2481362)(0.5085577,2.7943375)(0.2986368,2.3405389)
+\qbezier(0.2986368,2.3405389)(0.7524355,2.1306180)(1.2062342,1.9206971)
+\put(0.9623564,2.5844166){\makebox(0,0){\tiny 5}}
+\qbezier(1.1362631,3.0592889)(1.3696072,3.5014999)(1.6029513,3.9437108)
+\qbezier(1.6029513,3.9437108)(1.1607403,4.1770549)(0.7185294,4.4103990)
+\qbezier(0.7185294,4.4103990)(0.4851853,3.9681881)(0.2518412,3.5259771)
+\qbezier(0.2518412,3.5259771)(0.6940521,3.2926330)(1.1362631,3.0592889)
+\put(0.9273962,3.7348440){\makebox(0,0){\tiny 6}}
+\qbezier(2.0320234,2.6140869)(2.2653675,3.0562978)(2.4987115,3.4985088)
+\qbezier(2.4987115,3.4985088)(2.0565006,3.7318529)(1.6142896,3.9651970)
+\qbezier(1.6142896,3.9651970)(1.3809455,3.5229860)(1.1476014,3.0807751)
+\qbezier(1.1476014,3.0807751)(1.5898124,2.8474310)(2.0320234,2.6140869)
+\put(1.8231565,3.2896419){\makebox(0,0){\tiny 7}}
+\qbezier(-1.5643582,-3.6074742)(-1.3712010,-3.1462906)(-1.1780439,-2.6851070)
+\qbezier(-1.1780439,-2.6851070)(-1.6392275,-2.4919499)(-2.1004111,-2.2987927)
+\qbezier(-2.1004111,-2.2987927)(-2.2935682,-2.7599763)(-2.4867254,-3.2211599)
+\qbezier(-2.4867254,-3.2211599)(-2.0255418,-3.4143171)(-1.5643582,-3.6074742)
+\put(-1.8323846,-2.9531335){\makebox(0,0){\tiny 8}}
+\qbezier(-0.6225339,-3.9859691)(-0.4294103,-3.5247714)(-0.2362868,-3.0635737)
+\qbezier(-0.2362868,-3.0635737)(-0.6974844,-2.8704502)(-1.1586821,-2.6773266)
+\qbezier(-1.1586821,-2.6773266)(-1.3518057,-3.1385243)(-1.5449292,-3.5997220)
+\qbezier(-1.5449292,-3.5997220)(-1.0837316,-3.7928455)(-0.6225339,-3.9859691)
+\put(-0.8906080,-3.3316478){\makebox(0,0){\tiny 9}}
+\qbezier(0.3472783,-4.3555042)(0.5415761,-3.8948000)(0.7358740,-3.4340958)
+\qbezier(0.7358740,-3.4340958)(0.2751698,-3.2397979)(-0.1855344,-3.0455001)
+\qbezier(-0.1855344,-3.0455001)(-0.3798323,-3.5062043)(-0.5741301,-3.9669085)
+\qbezier(-0.5741301,-3.9669085)(-0.1134259,-4.1612063)(0.3472783,-4.3555042)
+\put(0.0808719,-3.7005021){\makebox(0,0){\tiny 10}}
+\qbezier(-1.5763315,-2.4596328)(-1.3831887,-1.9984432)(-1.1900459,-1.5372536)
+\qbezier(-1.1900459,-1.5372536)(-1.6512355,-1.3441108)(-2.1124252,-1.1509680)
+\qbezier(-2.1124252,-1.1509680)(-2.3055679,-1.6121576)(-2.4987107,-2.0733473)
+\qbezier(-2.4987107,-2.0733473)(-2.0375211,-2.2664900)(-1.5763315,-2.4596328)
+\put(-1.8443783,-1.8053004){\makebox(0,0){\tiny 11}}
+\qbezier(-0.6626578,-2.8666969)(-0.4694144,-2.4055494)(-0.2761710,-1.9444020)
+\qbezier(-0.2761710,-1.9444020)(-0.7373184,-1.7511585)(-1.1984659,-1.5579151)
+\qbezier(-1.1984659,-1.5579151)(-1.3917093,-2.0190625)(-1.5849527,-2.4802100)
+\qbezier(-1.5849527,-2.4802100)(-1.1238053,-2.6734534)(-0.6626578,-2.8666969)
+\put(-0.9305619,-2.2123060){\makebox(0,0){\tiny 12}}
+\qbezier(0.2667361,-3.2362400)(0.4610330,-2.7755355)(0.6553299,-2.3148309)
+\qbezier(0.6553299,-2.3148309)(0.1946253,-2.1205340)(-0.2660793,-1.9262370)
+\qbezier(-0.2660793,-1.9262370)(-0.4603762,-2.3869416)(-0.6546731,-2.8476462)
+\qbezier(-0.6546731,-2.8476462)(-0.1939685,-3.0419431)(0.2667361,-3.2362400)
+\put(0.0003284,-2.5812385){\makebox(0,0){\tiny 13}}
+\qbezier(1.1881441,-3.6248366)(1.3824419,-3.1641324)(1.5767397,-2.7034282)
+\qbezier(1.5767397,-2.7034282)(1.1160355,-2.5091304)(0.6553314,-2.3148325)
+\qbezier(0.6553314,-2.3148325)(0.4610335,-2.7755367)(0.2667357,-3.2362409)
+\qbezier(0.2667357,-3.2362409)(0.7274399,-3.4305387)(1.1881441,-3.6248366)
+\put(0.9217377,-2.9698346){\makebox(0,0){\tiny 14}}
+\qbezier(-1.5766480,-1.3738479)(-1.3828546,-0.9129313)(-1.1890612,-0.4520147)
+\qbezier(-1.1890612,-0.4520147)(-1.6499778,-0.2582213)(-2.1108944,-0.0644279)
+\qbezier(-2.1108944,-0.0644279)(-2.3046878,-0.5253445)(-2.4984812,-0.9862611)
+\qbezier(-2.4984812,-0.9862611)(-2.0375646,-1.1800545)(-1.5766480,-1.3738479)
+\put(-1.8437712,-0.7191379){\makebox(0,0){\tiny 15}}
+\qbezier(-0.6548919,-1.7622628)(-0.4610938,-1.3013481)(-0.2672958,-0.8404335)
+\qbezier(-0.2672958,-0.8404335)(-0.7282105,-0.6466355)(-1.1891251,-0.4528374)
+\qbezier(-1.1891251,-0.4528374)(-1.3829232,-0.9137521)(-1.5767212,-1.3746668)
+\qbezier(-1.5767212,-1.3746668)(-1.1158065,-1.5684648)(-0.6548919,-1.7622628)
+\put(-0.9220085,-1.1075501){\makebox(0,0){\tiny 16}}
+\qbezier(0.2667643,-2.1509577)(0.4610612,-1.6902531)(0.6553581,-1.2295486)
+\qbezier(0.6553581,-1.2295486)(0.1946535,-1.0352516)(-0.2660511,-0.8409547)
+\qbezier(-0.2660511,-0.8409547)(-0.4603480,-1.3016593)(-0.6546449,-1.7623639)
+\qbezier(-0.6546449,-1.7623639)(-0.1939403,-1.9566608)(0.2667643,-2.1509577)
+\put(0.0003566,-1.4959562){\makebox(0,0){\tiny 17}}
+\qbezier(1.1884215,-2.5396562)(1.3827184,-2.0789516)(1.5770154,-1.6182471)
+\qbezier(1.5770154,-1.6182471)(1.1163108,-1.4239501)(0.6556062,-1.2296532)
+\qbezier(0.6556062,-1.2296532)(0.4613093,-1.6903578)(0.2670124,-2.1510623)
+\qbezier(0.2670124,-2.1510623)(0.7277169,-2.3453593)(1.1884215,-2.5396562)
+\put(0.9220139,-1.8846547){\makebox(0,0){\tiny 18}}
+\qbezier(2.1098312,-2.9282493)(2.3041281,-2.4675447)(2.4984249,-2.0068401)
+\qbezier(2.4984249,-2.0068401)(2.0377203,-1.8125432)(1.5770157,-1.6182464)
+\qbezier(1.5770157,-1.6182464)(1.3827188,-2.0789510)(1.1884220,-2.5396556)
+\qbezier(1.1884220,-2.5396556)(1.6491266,-2.7339524)(2.1098312,-2.9282493)
+\put(1.8434234,-2.2732478){\makebox(0,0){\tiny 19}}
+\qbezier(-0.6540669,-0.6771821)(-0.4597706,-0.2164773)(-0.2654742,0.2442276)
+\qbezier(-0.2654742,0.2442276)(-0.7261791,0.4385239)(-1.1868839,0.6328202)
+\qbezier(-1.1868839,0.6328202)(-1.3811802,0.1721154)(-1.5754765,-0.2885894)
+\qbezier(-1.5754765,-0.2885894)(-1.1147717,-0.4828858)(-0.6540669,-0.6771821)
+\put(-0.9204754,-0.0221809){\makebox(0,0){\tiny 20}}
+\qbezier(0.2672955,-1.0658875)(0.4615924,-0.6051829)(0.6558893,-0.1444784)
+\qbezier(0.6558893,-0.1444784)(0.1951848,0.0498186)(-0.2655198,0.2441155)
+\qbezier(-0.2655198,0.2441155)(-0.4598167,-0.2165891)(-0.6541137,-0.6772936)
+\qbezier(-0.6541137,-0.6772936)(-0.1934091,-0.8715906)(0.2672955,-1.0658875)
+\put(0.0008878,-0.4108860){\makebox(0,0){\tiny 21}}
+\qbezier(1.1887048,-1.4544815)(1.3830018,-0.9937769)(1.5772987,-0.5330723)
+\qbezier(1.5772987,-0.5330723)(1.1165941,-0.3387754)(0.6558896,-0.1444785)
+\qbezier(0.6558896,-0.1444785)(0.4615926,-0.6051830)(0.2672957,-1.0658876)
+\qbezier(0.2672957,-1.0658876)(0.7280003,-1.2601845)(1.1887048,-1.4544815)
+\put(0.9222972,-0.7994800){\makebox(0,0){\tiny 22}}
+\qbezier(2.1101182,-1.8430762)(2.3044151,-1.3823716)(2.4987120,-0.9216670)
+\qbezier(2.4987120,-0.9216670)(2.0380074,-0.7273701)(1.5773029,-0.5330732)
+\qbezier(1.5773029,-0.5330732)(1.3830059,-0.9937777)(1.1887090,-1.4544823)
+\qbezier(1.1887090,-1.4544823)(1.6494136,-1.6487792)(2.1101182,-1.8430762)
+\put(1.8437105,-1.1880747){\makebox(0,0){\tiny 23}}
+\qbezier(0.2665937,0.0197119)(0.4611735,0.4802971)(0.6557533,0.9408822)
+\qbezier(0.6557533,0.9408822)(0.1951682,1.1354621)(-0.2654170,1.3300419)
+\qbezier(-0.2654170,1.3300419)(-0.4599968,0.8694568)(-0.6545767,0.4088716)
+\qbezier(-0.6545767,0.4088716)(-0.1939915,0.2142918)(0.2665937,0.0197119)
+\put(0.0005883,0.6748769){\makebox(0,0){\tiny 24}}
+\qbezier(1.1885654,-0.3691284)(1.3828623,0.0915761)(1.5771593,0.5522807)
+\qbezier(1.5771593,0.5522807)(1.1164547,0.7465776)(0.6557501,0.9408746)
+\qbezier(0.6557501,0.9408746)(0.4614532,0.4801700)(0.2671563,0.0194655)
+\qbezier(0.2671563,0.0194655)(0.7278608,-0.1748315)(1.1885654,-0.3691284)
+\put(0.9221578,0.2858731){\makebox(0,0){\tiny 25}}
+\qbezier(2.1101190,-0.7577817)(2.3044155,-0.2970770)(2.4987120,0.1636278)
+\qbezier(2.4987120,0.1636278)(2.0380073,0.3579243)(1.5773025,0.5522208)
+\qbezier(1.5773025,0.5522208)(1.3830060,0.0915161)(1.1887095,-0.3691887)
+\qbezier(1.1887095,-0.3691887)(1.6494142,-0.5634852)(2.1101190,-0.7577817)
+\put(1.8437108,-0.1027805){\makebox(0,0){\tiny 26}}
+\qbezier(1.1888184,0.7163629)(1.3831148,1.1770677)(1.5774112,1.6377725)
+\qbezier(1.5774112,1.6377725)(1.1167064,1.8320689)(0.6560016,2.0263654)
+\qbezier(0.6560016,2.0263654)(0.4617052,1.5656606)(0.2674088,1.1049558)
+\qbezier(0.2674088,1.1049558)(0.7281136,0.9106594)(1.1888184,0.7163629)
+\put(0.9224100,1.3713642){\makebox(0,0){\tiny 27}}
+\qbezier(2.1101192,0.3275121)(2.3044156,0.7882169)(2.4987120,1.2489217)
+\qbezier(2.4987120,1.2489217)(2.0380072,1.4432181)(1.5773024,1.6375146)
+\qbezier(1.5773024,1.6375146)(1.3830060,1.1768098)(1.1887096,0.7161050)
+\qbezier(1.1887096,0.7161050)(1.6494144,0.5218086)(2.1101192,0.3275121)
+\put(1.8437108,0.9825133){\makebox(0,0){\tiny 28}}
+\qbezier(2.1096659,1.4129999)(2.3041883,1.8736093)(2.4987106,2.3342188)
+\qbezier(2.4987106,2.3342188)(2.0381012,2.5287411)(1.5774918,2.7232635)
+\qbezier(1.5774918,2.7232635)(1.3829694,2.2626541)(1.1884470,1.8020446)
+\qbezier(1.1884470,1.8020446)(1.6490565,1.6075223)(2.1096659,1.4129999)
+\put(1.8435788,2.0681317){\makebox(0,0){\tiny 29}}
+\qbezier(-2.4987120,-4.8954876)(-1.9987120,-4.8954876)(-1.4987120,-4.8954876)
+\qbezier(-1.4987120,-4.8954876)(-1.4987120,-4.3954876)(-1.4987120,-3.8954876)
+\qbezier(-1.4987120,-3.8954876)(-1.9987120,-3.8954876)(-2.4987120,-3.8954876)
+\qbezier(-2.4987120,-3.8954876)(-2.4987120,-4.3954876)(-2.4987120,-4.8954876)
+\put(-1.9987120,-4.3954876){\makebox(0,0){\tiny 30}}
+\qbezier(-1.4987120,-4.9987154)(-0.9987120,-4.9987154)(-0.4987120,-4.9987154)
+\qbezier(-0.4987120,-4.9987154)(-0.4987120,-4.4987154)(-0.4987120,-3.9987154)
+\qbezier(-0.4987120,-3.9987154)(-0.9987120,-3.9987154)(-1.4987120,-3.9987154)
+\qbezier(-1.4987120,-3.9987154)(-1.4987120,-4.4987154)(-1.4987120,-4.9987154)
+\put(-0.9987120,-4.4987154){\makebox(0,0){\tiny 31}}
+\qbezier(-2.4987120,3.9987154)(-1.9987120,3.9987154)(-1.4987120,3.9987154)
+\qbezier(-1.4987120,3.9987154)(-1.4987120,4.4987154)(-1.4987120,4.9987154)
+\qbezier(-1.4987120,4.9987154)(-1.9987120,4.9987154)(-2.4987120,4.9987154)
+\qbezier(-2.4987120,4.9987154)(-2.4987120,4.4987154)(-2.4987120,3.9987154)
+\put(-1.9987120,4.4987154){\makebox(0,0){\tiny 32}}
+\qbezier(-2.4987120,2.9987154)(-1.9987120,2.9987154)(-1.4987120,2.9987153)
+\qbezier(-1.4987120,2.9987153)(-1.4987120,3.4987153)(-1.4987119,3.9987153)
+\qbezier(-1.4987119,3.9987153)(-1.9987119,3.9987154)(-2.4987119,3.9987154)
+\qbezier(-2.4987119,3.9987154)(-2.4987120,3.4987154)(-2.4987120,2.9987154)
+\put(-1.9987120,3.4987154){\makebox(0,0){\tiny 33}}
+\qbezier(-2.4987120,1.9987153)(-1.9987120,1.9987153)(-1.4987120,1.9987153)
+\qbezier(-1.4987120,1.9987153)(-1.4987120,2.4987153)(-1.4987120,2.9987153)
+\qbezier(-1.4987120,2.9987153)(-1.9987120,2.9987153)(-2.4987120,2.9987153)
+\qbezier(-2.4987120,2.9987153)(-2.4987120,2.4987153)(-2.4987120,1.9987153)
+\put(-1.9987120,2.4987153){\makebox(0,0){\tiny 34}}
+\qbezier(-2.4987120,0.9987152)(-1.9987120,0.9987139)(-1.4987120,0.9987126)
+\qbezier(-1.4987120,0.9987126)(-1.4987107,1.4987126)(-1.4987094,1.9987126)
+\qbezier(-1.4987094,1.9987126)(-1.9987094,1.9987139)(-2.4987094,1.9987152)
+\qbezier(-2.4987094,1.9987152)(-2.4987107,1.4987152)(-2.4987120,0.9987152)
+\put(-1.9987107,1.4987139){\makebox(0,0){\tiny 35}}
+\qbezier(-1.4987120,3.9987154)(-0.9987120,3.9987154)(-0.4987120,3.9987154)
+\qbezier(-0.4987120,3.9987154)(-0.4987120,4.4987154)(-0.4987120,4.9987154)
+\qbezier(-0.4987120,4.9987154)(-0.9987120,4.9987154)(-1.4987120,4.9987154)
+\qbezier(-1.4987120,4.9987154)(-1.4987120,4.4987154)(-1.4987120,3.9987154)
+\put(-0.9987120,4.4987154){\makebox(0,0){\tiny 36}}
+\qbezier(-1.4987120,2.9987154)(-0.9987120,2.9987153)(-0.4987120,2.9987153)
+\qbezier(-0.4987120,2.9987153)(-0.4987119,3.4987153)(-0.4987119,3.9987153)
+\qbezier(-0.4987119,3.9987153)(-0.9987119,3.9987153)(-1.4987119,3.9987154)
+\qbezier(-1.4987119,3.9987154)(-1.4987119,3.4987154)(-1.4987120,2.9987154)
+\put(-0.9987119,3.4987153){\makebox(0,0){\tiny 37}}
+\qbezier(-0.4987091,3.9987154)(0.0012909,3.9987154)(0.5012909,3.9987154)
+\qbezier(0.5012909,3.9987154)(0.5012909,4.4987154)(0.5012909,4.9987154)
+\qbezier(0.5012909,4.9987154)(0.0012909,4.9987154)(-0.4987091,4.9987154)
+\qbezier(-0.4987091,4.9987154)(-0.4987091,4.4987154)(-0.4987091,3.9987154)
+\put(0.0012909,4.4987154){\makebox(0,0){\tiny 38}}
+\qbezier(1.4985833,-4.9284969)(1.9985833,-4.9285613)(2.4985833,-4.9286256)
+\qbezier(2.4985833,-4.9286256)(2.4986477,-4.4286256)(2.4987120,-3.9286257)
+\qbezier(2.4987120,-3.9286257)(1.9987120,-3.9285613)(1.4987120,-3.9284969)
+\qbezier(1.4987120,-3.9284969)(1.4986477,-4.4284969)(1.4985833,-4.9284969)
+\put(1.9986477,-4.4285613){\makebox(0,0){\tiny 39}}
+\qbezier(1.4811838,-3.9276174)(1.9811836,-3.9281204)(2.4811833,-3.9286234)
+\qbezier(2.4811833,-3.9286234)(2.4816863,-3.4286236)(2.4821893,-2.9286239)
+\qbezier(2.4821893,-2.9286239)(1.9821895,-2.9281209)(1.4821898,-2.9276179)
+\qbezier(1.4821898,-2.9276179)(1.4816868,-3.4276177)(1.4811838,-3.9276174)
+\put(1.9816865,-3.4281207){\makebox(0,0){\tiny 40}}
+\qbezier(0.4986457,-4.9987154)(0.9986455,-4.9982678)(1.4986453,-4.9978203)
+\qbezier(1.4986453,-4.9978203)(1.4981978,-4.4978205)(1.4977502,-3.9978207)
+\qbezier(1.4977502,-3.9978207)(0.9977504,-3.9982682)(0.4977506,-3.9987158)
+\qbezier(0.4977506,-3.9987158)(0.4981982,-4.4987156)(0.4986457,-4.9987154)
+\put(0.9981980,-4.4982680){\makebox(0,0){\tiny 41}}
+\qbezier(1.4987120,3.9987154)(1.9987120,3.9987154)(2.4987120,3.9987154)
+\qbezier(2.4987120,3.9987154)(2.4987120,4.4987154)(2.4987120,4.9987154)
+\qbezier(2.4987120,4.9987154)(1.9987120,4.9987154)(1.4987120,4.9987154)
+\qbezier(1.4987120,4.9987154)(1.4987120,4.4987154)(1.4987120,3.9987154)
+\put(1.9987120,4.4987154){\makebox(0,0){\tiny 42}}\end{picture}
+\caption{The certified 43-square witness, drawn from the coordinate table; indices are 0--42. The tiny certified clearances are not visible at this scale. This is a new rendering of the project data, not a reproduction of AMS Figure~4. The picture is illustrative; the rational tests establish feasibility.}\label{fig:witness}
+\end{figure}
+
+\section{An exact deletion count for opposing corner grids}\label{sec:corner}
+This section isolates an elementary result that was used in the project's complementary-rectangle search. It concerns a specified finite layout, not arbitrary movable squares.
+
+\begin{theorem}[Corner-grid deletion formula]\label{thm:grids}
+Let $L\ge0$, $K=\lfloor L\rfloor$, and $a,b,c,d\in\{0,\ldots,K\}$. In $[0,L]^2$ place the two labelled collections
+\begin{align*}
+ C_{ij}&=[i,i+1]\times[L-j-1,L-j],&&0\le i<a,\quad0\le j<b,\\
+ D_{kl}&=[L-k-1,L-k]\times[l,l+1],&&0\le k<c,\quad0\le l<d.
+\end{align*}
+Within each collection interiors are disjoint. The minimum number of squares that must be deleted from their union to remove all interior overlaps is exactly
+\begin{equation}\label{eq:delete}
+ r=\max(0,a+c-K)\max(0,b+d-K).
+\end{equation}
+Consequently the maximum number retained in this fixed layout is $ab+cd-r$.
+\end{theorem}
+\begin{proof}
+A cross-pair intersects in its interior exactly when
+\[
+ |L-(i+k+1)|<1\quad\hbox{and}\quad |L-(j+l+1)|<1.
+\]
+If $L=K$, the permitted integer sums $i+k,j+l$ are $K-1$. If $K<L<K+1$, they are $K-1$ or $K$. Since $k<c$ and $l<d$, every conflicting $C$ square therefore belongs to
+\[
+ E=\{C_{ij}:i\ge K-c,\ j\ge K-d\}.
+\]
+The restrictions $a,b,c,d\le K$ imply $|E|=r$. Deleting $E$ removes every conflict, proving sufficiency.
+
+For necessity, to each $C_{ij}\in E$ associate
+$D_{K-1-i,K-1-j}$. The indices are nonnegative because $i,j\le K-1$, and they are less than $c,d$ by membership in $E$. Both index sums are $K-1$, and $|L-K|<1$; hence this pair conflicts, even at the integer endpoint. The mates are all distinct. We have exhibited $r$ vertex-disjoint conflicting pairs, each requiring at least one deletion. Thus at least $r$ deletions are necessary. The case $K=0$ has only empty collections and is immediate.
+\end{proof}
+
+The proof explicitly provides a matching and an equally sized vertex cover; it does not depend on a numerical matching solver. We checked all 1,412 cases obtained from $K=1,2,3$, every admissible quadruple, and fractional parts $0,10^{-6},1/2,1-10^{-6}$, by separate exact-rational edge generation and exhaustive minimum-cover enumeration. This is a regression control for the implementation, not a replacement for the general proof.
+
+\begin{corollary}[Two fixed donor boxes and event lengths]\label{cor:donors}
+Suppose two independently valid donors contain $m_A,m_B$ unit squares in positive-size axis-aligned rectangles $w_A\times h_A$ and $w_B\times h_B$. Put the first rectangle at the lower left and the second at the upper right of $[0,L]^2$. If
+\[
+ L\ge L_0=\max\{w_A,h_A,w_B,h_B,\min(w_A+w_B,h_A+h_B)\},
+\]
+then their interiors are disjoint. Define
+\[
+ a=\lfloor L-w_B\rfloor,\ b=\lfloor L-h_A\rfloor,\quad
+ c=\lfloor L-w_A\rfloor,\ d=\lfloor L-h_B\rfloor.
+\]
+Using the two corner grids of Theorem~\ref{thm:grids} and deleting its indicated cover gives a valid packing of
+\[
+ m_A+m_B+ab+cd-\max(0,a+c-K)\max(0,b+d-K)
+\]
+unit squares. For this fixed-box, fixed-grid construction on a bounded interval $[L_0,M]$, the minimum feasible side for a specified count, if it exists, occurs at $L_0$ or at an event $L=k$ or $L=w_A+k,h_A+k,w_B+k,h_B+k$, with integer $k\ge0$.
+\end{corollary}
+\begin{proof}
+The donor rectangles are disjoint in at least one coordinate because $L\ge\min(w_A+w_B,h_A+h_B)$. The upper-left grid stays above donor $A$ and left of donor $B$, and the lower-right grid stays right of $A$ and below $B$. Their only possible remaining conflicts are those in Theorem~\ref{thm:grids}. The floor values, including $K$, are constant between successive listed events, and take their right-hand values at each event. The capacity formula is therefore constant on each such left-closed interval. Every feasible interval starts at a listed event (or $L_0$), proving the endpoint claim. Deleting further squares permits any smaller target count.
+\end{proof}
+
+The corollary is deliberately narrower than composition with interpenetrating donor bounding boxes, staggered mobile grids, or contact-aware cropped tips. Prior work already uses rectangular composition \cite{ams,ostashev,cabo}; no priority claim is made for that general idea. Equation~\eqref{eq:delete} is the exact count for the specific opposing-grid geometry written here.
+
+\section{What the preserved validator establishes}\label{sec:validator}
+The historical checker \code{validate.py} is independent of the generator's floating-point screening functions. It reopens the CSV and requires the literal header
+\begin{center}\code{id,n,square_id,x,y,angle}.\end{center}
+It requires unique integer row identifiers, each group $n=1,\ldots,1000$ to contain exactly $n$ rows, and its square identifiers to be exactly $0,\ldots,n-1$. Thus a complete entry has $1000\cdot1001/2=500500$ placements. Decimal syntax, finite values, and source-defined coordinate/angle magnitude limits are also checked. The CSV declares no enclosing side; the checker infers it from the vertices.
+
+For each group, the working decimal precision is
+\[
+ p=\max(120,\,q_{\max}-e_{\min}+12),
+\]
+where $q_{\max}$ is the largest decimal order and $e_{\min}$ the smallest exponent among centre coordinates. Pair tests with both stored angles literally zero use exact decimal coordinate differences. Rotated pairs use a separately written Machin-identity/Taylor trigonometric calculation, vertex projection, and nominal uncertainty $\varepsilon=10^{-(p-20)}$. A rotated gap below $-\varepsilon$ is rejected as overlap; a gap at most $\varepsilon$ is rejected as indeterminate. Exact axis-aligned boundary contact is allowed. At the usual $p=120$, this nominal threshold is $10^{-100}$.
+
+This extremely small threshold \emph{does not by itself constitute a rigorous error enclosure}. The legacy trigonometric and projection operations use rounded Decimal arithmetic without propagated intervals. Their passes are high-precision numerical validation, not organizer interval certificates. The distinct rational procedure in Section~\ref{sec:certificate} proves the selected 43-square case without relying on that nominal threshold.
+
+The legacy broad phase uses cells of side two. A potentially overlapping pair of unit squares has both centre-coordinate differences less than $\sqrt2<2$, so its cells are equal or neighbouring. The recorded containment correction rounds the inferred span and upper edges outward; it does not excuse overlaps. Eighteen preserved schema and geometry regression tests pass, including extremely small genuine overlaps. The legacy exact corner, matching, linear-programming and derivative controls also pass, but an LP control is not a packing certificate.
+
+\section{Reconstructed history under one objective}\label{sec:audit}
+\subsection{Complete entries that actually survived}
+Five complete CSV snapshots were accessible and have been freshly rechecked. Every one passes the same preserved checker with 500,500 rows, 1,000 valid groups, and no errors. Table~\ref{tab:snapshots} shows rounded displays of the checker's 70-digit totals; the full outputs and file identities are recorded in the supplement. The labels identify surviving artifacts, not freshly established dates of discovery.
+
+\begin{table}[htbp]\centering\small
+\caption{Fresh numerical audit of surviving full entries. All scores use Equation~\eqref{eq:score}; smaller is better.}\label{tab:snapshots}
+\begin{tabular}{@{}llr@{}}\hline
+Label & Preserved artifact & Local score\\\hline
+P0 & Original November 14 CSV & 22.905773229845814519\\
+P1 & \code{sis-private/current} CSV & 22.535674626899165382\\
+P2 & \code{interface-run/current} CSV & 22.513122475993408766\\
+P3 & \code{square-family/current} CSV & 22.513110941977594729\\
+M & \code{square-v12-work} CSV & 22.108086256344427269\\\hline
+\end{tabular}
+\end{table}
+
+The corresponding exact comparisons at the checker's precision are:
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}\hline
+Transition & Better & Equal & Worse & Total score decrease\\\hline
+P0 to P1 & 521 & 479 & 0 & 0.370098602946649136\\
+P1 to P2 & 163 & 837 & 0 & 0.022552150905756617\\
+P2 to P3 & 3 & 997 & 0 & 0.000011534015814037\\
+P3 to M & 555 & 445 & 0 & 0.405024685633167460\\\hline
+\end{tabular}
+\end{center}
+For every transition, the equal-side groups also have identical ordered coordinate and angle strings. Thus the reported $0.02255$ private-snapshot improvement survives an actual geometry comparison. It is not an improvement over M: M dominates P3 group by group. For example, P2's $n=649$ side is approximately $25.919968877561$, whereas M's is $25.910304091869$; P3's $n=874$ side is approximately $29.998831462119$, whereas M's is $29.971605324887$.
+
+The intermediate $22.54370837347564$ transfer snapshot and its alleged matching generator are not present in this runtime, so that particular transition was not independently replayed here. The later P1--P3 generators and detailed search logs are likewise unavailable. The surviving CSVs establish the geometric comparisons, not the full claimed discovery histories.
+
+\subsection{Public ancestry and the corrected comparison}
+The coordinator's transfer statement identifies M as a merge of a credited Nevska v12 public compilation and the private entry: 555 public-selected groups, 442 ties retained privately, and three roundoff-scale private wins at $n=50,171,198$. The direct P3--M comparison independently confirms the first-order structure: 555 strictly shorter groups and 445 unchanged groups. However, the raw unmerged public input and its catalogue-credit manifest are absent. Consequently the split of those 445 into 442 ties and three private-versus-public wins cannot be re-established from the available files alone.
+
+We therefore do not present the reduction from P3 to M as an original packing achievement, and do not assign an individual inventor to a public-derived group from geometry similarity. The preserved correspondence credits the $n=264$ public baseline to \code{prvsiyan/a-square-deal-research-to-verified-packings} via the Nevska compilation; that detailed attribution remains unverified without the manifest. Public catalogues can themselves contain refinements of older packings. For example, JoeGun's issue explicitly describes refinement of Tom\'a\v{s} Kodaj's packings \cite{joegun}. That external history is not proof that every coincident local row shares a particular lineage.
+
+The main 43-square donor predates the public merge and has its own accessible recipe in the original private source. This is why it, rather than public-derived contest coordinates of incomplete local attribution, is the coordinate exhibit in this manuscript. ``Private'' elsewhere denotes a file's place in the history, not a guarantee of originality.
+
+\subsection{Rebuild fidelity: a necessary correction}
+The original P0 generator was copied with its checker into an otherwise clean directory and run without a baseline CSV or scratch data. Under Python 3.13.5 and NumPy 2.3.5, the rebuild is valid and has identical reported sides for all 1,000 groups and the identical 70-digit score. It is \emph{not byte-identical}: 17 angle strings differ across groups 11 (five rows), 132 (six), 420, 506 and 600 (two each). For example, one stored angle changes from \code{0.70130710554614228} to \code{0.70130710554614217}. The historical assertion of byte identity was made under Python 3.12.14; this audit does not reproduce that bitwise claim in the present runtime. The fixed decimal certificate exhibit has no such runtime trigonometry in its extraction and no search to replay.
+
+\subsection{What did not beat the corrected reference}
+Nineteen surviving small CSVs from the contact, vacancy and minimum-cut lanes were reloaded and passed the legacy geometry checker. Two are the exact baseline groups and some are deliberately loosened positive controls. None has positive advantage over M. Selected nonbaseline outcomes are in Table~\ref{tab:losing}; a valid layout may still be a regression.
+\begin{table}[htbp]\centering\small
+\caption{Surviving valid but losing controls, freshly compared with M. Rounded displays; negative advantage means worse.}\label{tab:losing}
+\begin{tabular}{@{}rllr@{}}\hline
+$n$ & Trial type & Side & Scored advantage\\\hline
+18 & Cut/regrowth & 4.831867702530456 & $-2.1194458030\cdot10^{-3}$\\
+147 & Collective slip & 12.656856580840502 & $-4.7945044126\cdot10^{-4}$\\
+232 & Changed-contact rejam & 15.759980060836153 & $-2.9441350837\cdot10^{-5}$\\
+264 & Changed-contact rejam & 16.772844958062949 & $-1.1111377632\cdot10^{-7}$\\
+264 & Collective slip & 16.778177748655970 & $-3.2832168636\cdot10^{-4}$\\
+367 & Collective slip & 19.692391893865949 & $-2.4737407801\cdot10^{-4}$\\\hline
+\end{tabular}
+\end{table}
+The exact numerical baseline sides for the contact targets are $15.759531623540344\ldots$ at 232 and $16.772843152677776\ldots$ at 264. JoeGun's issue records better leaderboard-side-only values $15.758852775266$ and $16.770127228405$, observed on 16 November 2026 at 04:38 UTC, and explicitly supplies no packing for them. These are not certificates. The issue's separately reported certified bounds, $15.759531627557$ and $16.773807598002$, are not smaller than our baseline sides \cite{joegun}. Its certificate version is identified by commit \code{0aac839e551fd8cb7d7717c20494b095429131a1}; those external files were not downloaded or executed.
+
+Failed local searches and small-contact-cut observations establish no local or global optimum. The later solver sources and trial ledgers are missing, so their reported attempt counts and minimum-cut sizes were not recertified. Collective-unjamming linear programming has primary antecedents for hard spheres \cite{donev}; applying a linearization to rotating squares does not, without additional hypotheses and error control, inherit a global rigidity theorem. We do not elevate these unsuccessful numerical trials into one.
+
+\section{Exact finite-graph conclusions and their boundary}\label{sec:graphs}
+The original continuation contains nine fractional clique-cover certificates for literal reduced conflict graphs. These survive independently of the later missing ZIPs. Each graph in \code{finite_graphs.json} is given by explicit symmetric bitmask adjacency, a 35-vertex independent set, and positive integer clique weights with common denominator $D=10^9$.
+
+\begin{lemma}[Certificate principle]\label{lem:cover}
+If $w_C\ge0$ are weights on cliques of a finite graph $G$ such that $\sum_{C\ni v}w_C\ge1$ for every vertex, then
+$\alpha(G)\le\lfloor\sum_C w_C\rfloor$. A checked independent set attaining this integer establishes equality.
+\end{lemma}
+\begin{proof}
+For any independent set $I$, a clique contains at most one vertex of $I$. Hence
+\[
+ |I|\le\sum_{v\in I}\sum_{C\ni v}w_C
+ =\sum_C w_C|I\cap C|\le\sum_Cw_C.
+\]
+Take the integer part and combine with the witness lower bound.
+\end{proof}
+
+The verifier checks every graph's symmetry, the independence of its 35-set, every purported clique, every integer weight and every vertex's coverage. Table~\ref{tab:graphs} gives the total weight numerators. All totals are below $36D$ and at least $35D$, so all nine literal graphs have independence number exactly 35. Removing the cover is rejected as a negative control.
+\begin{table}[htbp]\centering\small
+\caption{Reverified encoded graphs. Each uses denominator $10^9$ and a checked 35-vertex independent set. Full keys and adjacency are in the supplement.}\label{tab:graphs}
+\begin{tabular}{@{}rrrr@{}}\hline
+Graph & Vertices & Sum of weight numerators & $\alpha$\\\hline
+1 & 378 & 35000000042 & 35 \\
+2 & 386 & 35500001600 & 35 \\
+3 & 302 & 35333333396 & 35 \\
+4 & 366 & 35000002444 & 35 \\
+5 & 405 & 35666666798 & 35 \\
+6 & 428 & 35700000157 & 35 \\
+7 & 376 & 35000003532 & 35 \\
+8 & 402 & 35500002277 & 35 \\
+9 & 302 & 35333333399 & 35 \\
+\hline\end{tabular}
+\end{table}
+
+This is \emph{not} an impossibility proof for 36 arbitrary unit squares in a $53/7\times39/7$ rectangle. The original candidate-site generation uses rounded phases/sites, floating separating-axis decisions, and graph reduction. We have not proved that its edges and reductions rigorously encode every geometry in a specified continuous family. Exact certification of the saved graph alone cannot fill that missing geometric step. Similarly, four other reported DFS cases and a missing 105-case driver cannot be counted as freshly verified by these nine certificates. The fractional-cover principle is standard weak duality; the surviving contribution is the explicit restricted certificate data, not a new general graph theorem.
+
+\section{Reproduction, accessible sources, and limitations}\label{sec:access}
+The main result needs only \code{rectangle43.csv} and \code{verify_rectangle43.py}, both standard-library compatible with Python 3.10 or later:
+\begin{verbatim}
+python verify_rectangle43.py --self-test
+python verify_combinatorics.py
+\end{verbatim}
+The second command additionally reads \code{finite_graphs.json}. Do not run it with Python assertion removal (\code{-O}). The supplement includes the coordinate provenance and finite-graph data. Its full-entry audit can be repeated against the user's retained CSVs without redistributing 500,500 public-derived placements. The LaTeX source contains the full coordinate table and vector illustration and compiles without external figure files.
+
+\paragraph{Directly accessible original sections.}
+We read the complete surviving November~14 \code{RESULTS.txt}: its current contact/composition checkpoint, reproduction conventions, finite rational reconstruction section, earlier rectangle and rigid-refinement section, and detailed failed softening schedules. We inspected the original \code{pack.py} constructors, frozen donor data, complementary-grid functions and generator entry point, and the entire \code{validate.py}. All 21 embedded continuation files were recovered, including the mathematical composition prototype, donor refinements, exact/contact joins, finite-graph frontiers and later clique-bound corrections. The five full CSVs and selected surviving contact/vacancy/minimum-cut CSVs were available as actual bytes, not merely chat references. The complete continuation inventory is in Appendix~\ref{app:inventory}.
+
+\paragraph{Not accessible for fresh verification.}
+The huge history archive; the compact current-entry, interface, updated, November~20, Nevska comparison, contact-lane and vacancy/mincut ZIPs; the later Markdown handoff; the later \code{RESULTS.txt} versions; the unmerged public input; and the per-puzzle catalogue-credit manifests are absent from this runtime. Prior messages referring to those objects were not substituted for their contents. We cannot verify their contents, later-source replay claims, detailed per-public-group authorship, or original trial counts. Those gaps do not affect the explicit 43-square certificate, the restricted counting proof or the nine literal-graph checks.
+
+\paragraph{Claim boundaries.}
+We have a constructive upper bound, not an optimum; a restricted composition count, not an unrestricted packing capacity; and numerical historical score comparisons, not an organizer-certified score. The latest surviving merged score is a credited comparison artifact, not an original discovery by the listed contacts. No demonstrated $20.000000$ entry, eligibility finding, prize award, or successful result from the later failed lanes follows. The public comparison was not changed. No third-party program or coordinate file was downloaded or executed during this audit, in preparing that audit.
+
+\paragraph{AI-use disclosure and review status.}
+OpenAI's ChatGPT was used substantially in the earlier project and in preparing this audit: source inspection, proof organization, verifier implementation, local execution, literature comparison, and manuscript drafting. The exact computations and their trust assumptions are stated rather than replaced by an AI assurance. The requested email byline identifies the responsible contacts, not additional verified biographical information. The checks reported here were internal. AI assistance does not resolve the missing provenance or establish priority.
+
+\begin{thebibliography}{9}
+\bibitem{ams}
+M. Z. Arslanov, S. A. Mustafin and Z. K. Shangitbayev,
+\emph{Improved Packings of $n(n-1)$ Unit Squares in a Square},
+Electronic Journal of Combinatorics \textbf{28}(4) (2021), P4.22.
+\url{https://doi.org/10.37236/8586}. Figure~4 and Table~2, p.~6; coupled square bounds, pp.~10--11.
+
+\bibitem{friedman}
+E. Friedman, \emph{Packing Unit Squares in Squares: A Survey and New Results},
+Electronic Journal of Combinatorics, Dynamic Survey DS7 (1998; revised 2009).
+\url{https://doi.org/10.37236/28}.
+Author-hosted text: \url{https://erich-friedman.github.io/papers/squares/squares.html}.
+
+\bibitem{ostashev}
+\texttt{dostashev}, \emph{Square packing: record packings of unit squares in a square with exact certificates and verification code},
+author repository, README, especially ``Compositions and a cut-out'' and certificate descriptions.
+\url{https://github.com/dostashev/square-packing}.
+Read 2 December 2026; mutable primary source, not a frozen historical comparison.
+
+\bibitem{cabo}
+T. Cabo, \emph{Kaggle Squares in Squares}, author repository, README and fault-composition description.
+\url{https://github.com/tiagocabo/kaggle-squares-in-squares/blob/main/README.md}.
+Read 2 December 2026; mutable primary source.
+
+\bibitem{casson}
+G. Casson, \emph{Improved packings of unit squares in a square for 39 values of $n$ between 103 and 307}, author manuscript dated 23 September 2026.
+\url{https://github.com/griffcass/square-packing/blob/main/paper/body.html}.
+Read 2 December 2026. The work states high-precision checks rather than interval proofs; its record comparisons are dated.
+
+\bibitem{donev}
+A. Donev, S. Torquato, F. H. Stillinger and R. Connelly,
+\emph{A linear programming algorithm to test for jamming in hard-sphere packings},
+Journal of Computational Physics \textbf{197}(1) (2004), 139--166.
+\url{https://doi.org/10.1016/j.jcp.2003.11.022}.
+\url{https://arxiv.org/abs/cond-mat/0208502}.
+
+\bibitem{joegun}
+\texttt{JoeGun}, primary report on refinements of Kodaj packings for 232 and 264 squares,
+\texttt{jlevy/squares}, issue 1001, opened 16 November 2026.
+\url{https://github.com/jlevy/squares/issues/1001}.
+Read 2 December 2026; the issue's assertions are attributed reports, not certificates executed in this audit.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Complete exact coordinate witness}\label{app:coordinates}
+Every displayed decimal is exact, including the angle measured in radians. Row $i$ supplies \code{id=i}, \code{n=43} and \code{square_id=i} in the CSV. No unit-side scaling is implicit. The input digest is
+\begin{center}\small\texttt{e66dc7670b74bf22cb140004a08e764cd5266fdadc6384714fe72b67a509fec1}.\end{center}
+\begingroup
+\small\rmfamily
+\setlength{\tabcolsep}{4pt}
+\begin{center}
+\refstepcounter{table}\label{tab:coords}\textbf{Table \thetable.} Exact centre coordinates and radian angles.
+
+\begin{tabular}{@{}r r r r@{}}
+\hline $i$ & $x_i$ & $y_i$ & angle (radians)\\\hline
+0 & -1.93524025194502336 & 0.4347837605252985 & 1.4340993424878496 \\
+1 & -0.870983847236435 & 1.1899587760484923 & 1.1620423949030174 \\
+2 & -0.8437107946858887 & 2.3304127630266919 & 1.171692411040884 \\
+3 & 0.0535320310977562 & 1.8845170255653126 & 1.1716924076223521 \\
+4 & 0.0665101282610495 & 3.0296652097370437 & 1.1375253581005538 \\
+5 & 0.9623563778001364 & 2.5844166355450614 & 1.1375253604692575 \\
+6 & 0.9273962311341842 & 3.734843984678513 & 1.085253866339883 \\
+7 & 1.8231564933538259 & 3.2896419279678412 & 1.0852538644968803 \\
+8 & -1.8323846276331599 & -2.9531334749363857 & 1.1741640003617821 \\
+9 & -0.8906080113117735 & -3.3316478479879176 & 1.1742368344198983 \\
+10 & 0.0808719428506001 & -3.7005021351373652 & 1.1716893611438488 \\
+11 & -1.84437831159710885 & -1.8053004041353763 & 1.1741951861922026 \\
+12 & -0.930561852309509 & -2.2123059897742011 & 1.1739768863457278 \\
+13 & 0.0003283955662489 & -2.581238533383989 & 1.1716913235843982 \\
+14 & 0.92173772064782 & -2.9698345511652807 & 1.1716893542007558 \\
+15 & -1.84377119262858491 & -0.7191379156088701 & 1.1727840294697769 \\
+16 & -0.92200849310912 & -1.1075501138648868 & 1.1727739734647735 \\
+17 & 0.0003565978527776 & -1.4959562111122505 & 1.1716913252683325 \\
+18 & 0.9220138685666416 & -1.8846546989332144 & 1.1716912995772051 \\
+19 & 1.8434234443412848 & -2.2732478350529563 & 1.1716914913450893 \\
+20 & -0.9204753808318528 & -0.0221809368389151 & 1.1716926300045891 \\
+21 & 0.0008878365298238 & -0.4108860045441821 & 1.1716912873246821 \\
+22 & 0.9222971894454336 & -0.7994799625153301 & 1.1716912963395696 \\
+23 & 1.843710515112933 & -1.1880746620950286 & 1.1716912932770049 \\
+24 & 0.0005883455159502 & 0.6748769136502112 & 1.171077140109142 \\
+25 & 0.9221577648787852 & 0.2858730782755193 & 1.1716912658450143 \\
+26 & 1.8437107535836127 & -0.1027804617186302 & 1.1716921884688101 \\
+27 & 0.9224100106461904 & 1.3713641576550056 & 1.1716924070558208 \\
+28 & 1.8437108121225118 & 0.9825133474234903 & 1.1716924080950526 \\
+29 & 1.8435788357814001 & 2.0681317054703573 & 1.1712019162313212 \\
+30 & -1.99871201900096551 & -4.39548763763175688 & -1.1998068742314118E-8 \\
+31 & -0.9987119946076696 & -4.49871542463279496 & -7.3440998281759002E-10 \\
+32 & -1.99871202431681904 & 4.4987154288314958 & 1.3663602548945492E-9 \\
+33 & -1.99871197083894802 & 3.4987153539872636 & -1.0832210737006235E-7 \\
+34 & -1.99871202196220454 & 2.4987152828640052 & -6.0755909776254986E-9 \\
+35 & -1.9987107091222942 & 1.4987139352526103 & -0.0000026121829659704199 \\
+36 & -0.9987120042666054 & 4.4987154287812835 & 1.4667845507239174E-9 \\
+37 & -0.9987119458750729 & 3.4987153489229715 & -1.182498456440462E-7 \\
+38 & 0.0012908892399538 & 4.4987153704005077 & -2.1757597819567907E-10 \\
+39 & 1.998647666813485 & -4.42856128673470951 & -0.00012872030476211249 \\
+40 & 1.9816865416347934 & -3.4281206568199624 & -0.001005941929478768 \\
+41 & 0.9981979667467945 & -4.4982680454550379 & 0.00089515984712783281 \\
+42 & 1.9987120227351346 & 4.4987154294250636 & -1.7922368581093655E-10 \\
+\end{tabular}\end{center}
+\endgroup
+
+\section{Accessible continuation inventory and source identities}\label{app:inventory}
+The following literal members were extracted from \code{CONTINUATION-SOURCES.txt}; nothing in the missing huge archive was mounted or executed. Names are retained so an independent reviewer can locate the original records.
+\begin{quote}\small\ttfamily
+scratch4\_clique\_bound.json, scratch4\_clique\_bound.py;\\
+scratch4\_complement.json, scratch4\_complement.py,\\
+scratch4\_complement\_math.py;\\
+scratch4\_contact\_gadgets.json, scratch4\_contact\_gadgets.py;\\
+scratch4\_contact\_join.json;\\
+scratch4\_contact\_lp.json, scratch4\_contact\_lp.py;\\
+scratch4\_cropped\_refine.json, scratch4\_cropped\_refine.py;\\
+scratch4\_donors.json, scratch4\_donors.py;\\
+scratch4\_exact\_join.json, scratch4\_exact\_join.py;\\
+scratch4\_face\_search.json, scratch4\_face\_search.py;\\
+scratch4\_rational.py, scratch4\_rational\_frontiers.json;\\
+scratch4\_validation.py.
+\end{quote}
+The selected source \code{pack.py} has SHA-256
+\begin{center}\small\texttt{cb328fca0cc1a8e9f7f8a00af9916fe5dca60a9e1aa584ecb4d2c6fc8945346e}.\end{center}
+The provenance JSON gives its exact assignment, donor ID, recipe and translation. The finite graph keys are, in table order:
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+1 & $(.414285714286,.500000000000)$\\
+2 & $(.500000000000,.557142857143)$\\
+3 & $(.100000000000,.157142857143)$\\
+4 & $(.100000000000,.300000000000)$\\
+5 & $(.157142857143,.357142857143)$\\
+6 & $(.157142857143,.757142857143)$\\
+7 & $(.300000000000,.414285714286)$\\
+8 & $(.500000000000,.757142857143)$\\
+9 & $(.757142857143,.814285714286)$.
+\end{tabular}
+\end{center}
+They are identifiers of archived finite graphs, not exact continuous families defined solely by these rounded phase pairs. Their explicit adjacency, rather than a floating site-regeneration procedure, is the input to the exact graph check.
+
+\end{document}

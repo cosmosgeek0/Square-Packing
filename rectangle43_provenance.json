@@ -1,0 +1,174 @@
+{
+  "source": "pack.py",
+  "source_sha256": "cb328fca0cc1a8e9f7f8a00af9916fe5dca60a9e1aa584ecb4d2c6fc8945346e",
+  "assignment": "COMP_DONORS",
+  "id": "revised:ams43",
+  "supporting_record": "CONTINUATION-SOURCES.txt::scratch4_donors.json -> donors[id=ams43]",
+  "recipe": {
+    "kind": "lp_refined",
+    "base": {
+      "kind": "ams_soft43_own"
+    },
+    "variable_angles": false
+  },
+  "coordinate_serialization": ".17g of stored binary floats, then exact decimal subtraction",
+  "translation_subtracted": [
+    "2.498712025",
+    "4.998715425"
+  ],
+  "geometry_ancestry": "Project reconstruction of Arslanov--Mustafin--Shangitbayev (2021), Figure 4; rigid refinement, then fixed-angle LP. Not a from-scratch motif and not imported public coordinate rows.",
+  "new_search_performed": false,
+  "archived_lp_record": {
+    "id": "ams43",
+    "count": 43,
+    "old_width": 4.99742725929244,
+    "old_height": 9.997433965982234,
+    "width": 4.9974240478247465,
+    "height": 9.997430854514676,
+    "common_gain": 3.1114675582699647e-06,
+    "runs": [
+      {
+        "variable_angles": false,
+        "common_gain": 3.1114675582699647e-06,
+        "statuses": [
+          "iteration_limit"
+        ],
+        "cpu_seconds": 0.026198
+      }
+    ]
+  },
+  "continuation_comparison": {
+    "byte_identical_numeric_literals": false,
+    "changed_scalar_fields": [
+      {
+        "i": 0,
+        "coordinate": "x",
+        "generator": "0.56347177305497664",
+        "continuation": "0.56347177305497653",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 1,
+        "coordinate": "x",
+        "generator": "1.627728177763565",
+        "continuation": "1.6277281777635648",
+        "difference": "2E-16"
+      },
+      {
+        "i": 2,
+        "coordinate": "x",
+        "generator": "1.6550012303141113",
+        "continuation": "1.6550012303141111",
+        "difference": "2E-16"
+      },
+      {
+        "i": 8,
+        "coordinate": "x",
+        "generator": "0.6663273973668401",
+        "continuation": "0.66632739736683999",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 11,
+        "coordinate": "x",
+        "generator": "0.65433371340289115",
+        "continuation": "0.65433371340289104",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 15,
+        "coordinate": "x",
+        "generator": "0.65494083237141509",
+        "continuation": "0.65494083237141498",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 16,
+        "coordinate": "x",
+        "generator": "1.57670353189088",
+        "continuation": "1.5767035318908798",
+        "difference": "2E-16"
+      },
+      {
+        "i": 30,
+        "coordinate": "x",
+        "generator": "0.50000000599903449",
+        "continuation": "0.50000000599903438",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 30,
+        "coordinate": "y",
+        "generator": "0.60322778736824312",
+        "continuation": "0.60322778736824301",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 31,
+        "coordinate": "y",
+        "generator": "0.50000000036720504",
+        "continuation": "0.50000000036720493",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 32,
+        "coordinate": "x",
+        "generator": "0.50000000068318096",
+        "continuation": "0.50000000068318085",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 33,
+        "coordinate": "x",
+        "generator": "0.50000005416105198",
+        "continuation": "0.50000005416105187",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 34,
+        "coordinate": "x",
+        "generator": "0.50000000303779546",
+        "continuation": "0.50000000303779535",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 35,
+        "coordinate": "x",
+        "generator": "0.5000013158777058",
+        "continuation": "0.50000131587770569",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 36,
+        "coordinate": "x",
+        "generator": "1.5000000207333946",
+        "continuation": "1.5000000207333943",
+        "difference": "3E-16"
+      },
+      {
+        "i": 37,
+        "coordinate": "x",
+        "generator": "1.5000000791249271",
+        "continuation": "1.5000000791249268",
+        "difference": "3E-16"
+      },
+      {
+        "i": 39,
+        "coordinate": "y",
+        "generator": "0.57015413826529049",
+        "continuation": "0.57015413826529038",
+        "difference": "1.1E-16"
+      },
+      {
+        "i": 41,
+        "coordinate": "y",
+        "generator": "0.5004473795449621",
+        "continuation": "0.50044737954496199",
+        "difference": "1.1E-16"
+      }
+    ],
+    "maximum_absolute_17g_difference": "3E-16",
+    "angles_identical": true,
+    "certificate_input": "The generator COMP_DONORS record, not an unrecorded substitution from continuation."
+  }
+}
