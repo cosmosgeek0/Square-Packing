@@ -1,5 +1,7 @@
 # Square Packing
 
+**Interlocking rectangular donors and transported seams.** The paper gives the 381- and 598-square constructions, the roles of the rectangular donors, and the side-length changes. It distinguishes the 35 public historical comparisons from the separate frozen-catalogue comparisons. [Read the PDF](interlocking-donors-and-transported-seams-corrected.pdf) · [LaTeX](interlocking-donors-and-transported-seams-corrected.tex).
+
 **A certified refinement of a 43-square rectangular packing.** The supplied decimal coordinates place 43 unit squares in a rectangle measuring 4.997431 by 9.997431. This is a refinement of the configuration in Figure 4 of Arslanov, Mustafin and Shangitbayev (2021). Rational interval bounds certify all 903 pairwise separations and every wall clearance. The paper also proves a restricted corner-grid counting formula. It makes no claim of a new square-container record or a prize-winning entry.
 
 [Manuscript](square_packing.pdf) · [Editable LaTeX](square_packing.tex) · [43-square coordinates](rectangle43.csv) · [Coordinate provenance](rectangle43_provenance.json)
