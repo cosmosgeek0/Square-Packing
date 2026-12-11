@@ -5,3 +5,7 @@
 [Manuscript](square_packing.pdf) · [Editable LaTeX](square_packing.tex) · [43-square coordinates](rectangle43.csv) · [Coordinate provenance](rectangle43_provenance.json)
 
 To reproduce the rectangle certificate, run `python3 verify_rectangle43.py --self-test` in this directory with Python 3.10 or later. The [verifier](verify_rectangle43.py) uses only the standard library. The separate [combinatorics checker](verify_combinatorics.py) uses the [finite graphs](finite_graphs.json) and verifies claims about those explicit graphs.
+
+## Earlier layouts and finite graph inputs
+
+The [packing data supplement](Square-Packing-delta.zip) reconstructs 3,864 historical placement rows across 15 puzzles from project refinements of the 26-, 38-, 58- and 64-square layouts. All 15 have since been improved. It also supplies the exact site lists behind 13 finite graphs. Nine have certified maximum 35 on those lists. See the guide for scope, upstream attribution, replay commands, and which historical comparisons remain unverified.
